@@ -47,6 +47,7 @@ app.delete('/kandang/:id', async (req, res) => {
             return res.status(404).send({ message: 'hewan tidak ditemukan' });
         }
         await kandang.destroy();
+        res.send({ message: 'Hewan berhasil dihapus' });
     } catch (error) {
         res.status(500).send({ message: error.message });
     }
@@ -56,14 +57,13 @@ app.put('/kandang/:id', async (req, res) => {
     const id = req.params.id;
     const data = req.body;
     try {
-        const kandang = await db.kandang.findByPk(id);
+        const kandang = await db.Kandang.findByPk(id);
         if (!kandang) {
-            return res.status(404).send({ message: 'Hewan tidak ditemukan' });
+            return res.status(404).send({ message: 'hewan not found' });
         }
         await kandang.update(data);
-        res.send({message: 'Hewan berhasil di update'}, kandang);
-    }
-    catch (error) {
+        res.send({message: 'hewan updated successfully'}, kandang);
+    } catch (error) {
         res.status(500).send({ message: error.message });
     }
 });
